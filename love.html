@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+:root {
+  --rose: #ff5f8f;
+  --cherry: #d71920;
+  --peach: #ffd1c2;
+  --mint: #bff7df;
+  --ink: #4e2533;
+  --soft-white: #fff9fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  font-family: "Segoe Print", "Bradley Hand ITC", "Comic Sans MS", "Segoe UI", cursive;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(255, 209, 194, 0.92), rgba(191, 247, 223, 0.72)),
+    linear-gradient(45deg, #fff1f6, #ffe5ef);
+}
+
+body::before {
+  content: "♡  ♥  ♡  ♥  ♡  ♥  ♡  ♥";
+  position: fixed;
+  inset: 18px 0 auto;
+  color: rgba(215, 25, 32, 0.16);
+  font-size: 26px;
+  word-spacing: 22px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.card {
+  width: min(94vw, 540px);
+  min-height: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  padding: 42px 34px;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+  background: rgba(255, 249, 251, 0.9);
+  box-shadow: 0 30px 70px rgba(215, 25, 32, 0.24), 0 10px 22px rgba(78, 37, 51, 0.16);
+  animation: cardPop 0.75s cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.card::after {
+  content: "💕";
+  position: absolute;
+  font-size: 42px;
+  opacity: 0.18;
+  pointer-events: none;
+  animation: cornerFloat 3s ease-in-out infinite;
+}
+
+.card::before {
+  left: 18px;
+  top: 16px;
+}
+
+.card::after {
+  right: 18px;
+  bottom: 16px;
+  animation-delay: 1.2s;
+}
+
+.badge {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #fff0b8;
+  color: #7a2e00;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 450px;
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.22;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+p {
+  max-width: 420px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.kiss-scene {
+  position: relative;
+  width: 190px;
+  height: 92px;
+  margin: 2px 0;
+}
+
+.kiss-scene .emoji {
+  position: absolute;
+  top: 14px;
+  font-size: 54px;
+  filter: drop-shadow(0 7px 9px rgba(215, 25, 32, 0.18));
+}
+
+.kiss-scene .left {
+  left: 6px;
+  animation: kissLeft 2.3s ease-in-out infinite;
+}
+
+.kiss-scene .right {
+  right: 6px;
+  transform: scaleX(-1);
+  animation: kissRight 2.3s ease-in-out infinite;
+}
+
+.kiss-scene .spark {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%) scale(0.8);
+  color: var(--rose);
+  font-size: 30px;
+  opacity: 0;
+  animation: kissSpark 2.3s ease-in-out infinite;
+}
+
+.heart-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart-field span {
+  position: absolute;
+  bottom: -80px;
+  font-size: 28px;
+  opacity: 0.62;
+  filter: drop-shadow(0 8px 10px rgba(215, 25, 32, 0.13));
+  animation: floatUp var(--time) linear infinite;
+  animation-delay: var(--delay);
+  left: var(--left);
+}
+
+.heart-field span:nth-child(2n) {
+  font-size: 38px;
+  opacity: 0.5;
+}
+
+.heart-field span:nth-child(3n) {
+  font-size: 23px;
+  opacity: 0.72;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+}
+
+button {
+  min-width: 118px;
+  min-height: 46px;
+  padding: 12px 20px;
+  margin: 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(78, 37, 51, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(78, 37, 51, 0.18);
+}
+
+.yes {
+  background: linear-gradient(135deg, var(--cherry), var(--rose));
+  color: white;
+}
+
+.no {
+  position: fixed;
+  background: linear-gradient(135deg, #ffdf5e, #ffb627);
+  color: #3c2800;
+}
+
+.final-hearts {
+  font-size: 34px;
+  line-height: 1;
+  animation: floatHearts 1.8s ease-in-out infinite;
+}
+
+.final-show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 230px;
+  gap: 14px;
+}
+
+.big-kiss {
+  position: relative;
+  width: 260px;
+  height: 120px;
+}
+
+.big-kiss .face {
+  position: absolute;
+  top: 12px;
+  font-size: 78px;
+  filter: drop-shadow(0 14px 18px rgba(215, 25, 32, 0.22));
+}
+
+.big-kiss .face-left {
+  left: 4px;
+  animation: bigKissLeft 3.4s ease-in-out forwards;
+}
+
+.big-kiss .face-right {
+  right: 4px;
+  transform: scaleX(-1);
+  animation: bigKissRight 3.4s ease-in-out forwards;
+}
+
+.big-kiss .blast {
+  position: absolute;
+  left: 50%;
+  top: 32px;
+  transform: translateX(-50%) scale(0.3);
+  font-size: 54px;
+  opacity: 0;
+  animation: loveBlast 3.4s ease-in-out forwards;
+}
+
+.wish-before {
+  max-width: 420px;
+  font-size: 20px;
+  font-weight: 800;
+  opacity: 0;
+  animation: revealWish 0.8s ease forwards;
+  animation-delay: 2.15s;
+}
+
+.advance-wish {
+  opacity: 0;
+  animation: revealWish 0.9s ease forwards, finalGlow 1.8s ease-in-out infinite;
+  animation-delay: 2.9s, 3.7s;
+}
+
+.advance-note {
+  opacity: 0;
+  animation: revealWish 0.8s ease forwards;
+  animation-delay: 3.35s;
+}
+
+@keyframes kissLeft {
+  0%, 100% { transform: translateX(0) rotate(-7deg); }
+  45%, 60% { transform: translateX(44px) rotate(3deg); }
+}
+
+@keyframes kissRight {
+  0%, 100% { transform: translateX(0) scaleX(-1) rotate(-7deg); }
+  45%, 60% { transform: translateX(-44px) scaleX(-1) rotate(3deg); }
+}
+
+@keyframes kissSpark {
+  0%, 36%, 100% { opacity: 0; transform: translateX(-50%) scale(0.65); }
+  48%, 62% { opacity: 1; transform: translateX(-50%) scale(1.12); }
+}
+
+@keyframes floatHearts {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); }
+  35% { transform: translateY(-36vh) translateX(22px) rotate(12deg) scale(1); }
+  70% { transform: translateY(-72vh) translateX(-18px) rotate(-12deg) scale(1.08); }
+  100% { transform: translateY(-112vh) translateX(16px) rotate(10deg) scale(0.95); }
+}
+
+@keyframes cardPop {
+  0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cornerFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+@keyframes bigKissLeft {
+  0% { transform: translateX(0) rotate(-8deg) scale(0.92); }
+  48%, 72% { transform: translateX(72px) rotate(3deg) scale(1.05); }
+  100% { transform: translateX(44px) rotate(-2deg) scale(0.98); }
+}
+
+@keyframes bigKissRight {
+  0% { transform: translateX(0) scaleX(-1) rotate(-8deg) scale(0.92); }
+  48%, 72% { transform: translateX(-72px) scaleX(-1) rotate(3deg) scale(1.05); }
+  100% { transform: translateX(-44px) scaleX(-1) rotate(-2deg) scale(0.98); }
+}
+
+@keyframes loveBlast {
+  0%, 42% { opacity: 0; transform: translateX(-50%) scale(0.3) rotate(0deg); }
+  56% { opacity: 1; transform: translateX(-50%) scale(1.55) rotate(10deg); }
+  78%, 100% { opacity: 0; transform: translateX(-50%) scale(2.05) rotate(-8deg); }
+}
+
+@keyframes revealWish {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes finalGlow {
+  0%, 100% { text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 0 rgba(255, 95, 143, 0); }
+  50% { text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 95, 143, 0.45); }
+}
+
+@media (max-width: 420px) {
+  .screen {
+    padding: 18px;
+  }
+
+  .card {
+    min-height: 410px;
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .big-kiss {
+    width: 220px;
+  }
+
+  .big-kiss .face {
+    font-size: 66px;
+  }
+
+  button {
+    min-width: 108px;
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-field" aria-hidden="true">
+  <span style="--left: 6%; --time: 9s; --delay: -1s;">💗</span>
+  <span style="--left: 14%; --time: 12s; --delay: -6s;">💕</span>
+  <span style="--left: 23%; --time: 10s; --delay: -3s;">💖</span>
+  <span style="--left: 31%; --time: 13s; --delay: -9s;">💘</span>
+  <span style="--left: 42%; --time: 11s; --delay: -5s;">❤️</span>
+  <span style="--left: 51%; --time: 14s; --delay: -10s;">💞</span>
+  <span style="--left: 63%; --time: 10s; --delay: -7s;">💝</span>
+  <span style="--left: 72%; --time: 12s; --delay: -2s;">💓</span>
+  <span style="--left: 84%; --time: 9s; --delay: -4s;">💗</span>
+  <span style="--left: 93%; --time: 15s; --delay: -11s;">💕</span>
+</div>
+
+<div class="screen active" id="p1">
+  <div class="card">
+    <span class="badge">Advance anniversary quiz</span>
+    <div class="kiss-scene" aria-hidden="true">
+      <span class="emoji left">😘</span>
+      <span class="spark">💗</span>
+      <span class="emoji right">😘</span>
+    </div>
+    <h1>For my favorite person, before our 12 May 2026 anniversary ❤️✨</h1>
+    <p>A tiny advance-anniversary quiz with love, teasing, and no chance of escaping your wife’s cuteness 😌💞</p>
+    <div class="buttons">
+      <button onclick="next(2)">Start 💖</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p2">
+  <div class="card">
+    <span class="badge">Question 1</span>
+    <h1>Will you buy me cute plants? 🪴🥰</h1>
+    <p>Small plant, big happiness 💗</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(3)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p3">
+  <div class="card">
+    <span class="badge">Question 2</span>
+    <h1>Will you buy me soft toys? 🧸💕</h1>
+    <p>The fluffier, the better 🤭</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(4)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p4">
+  <div class="card">
+    <span class="badge">Question 3</span>
+    <h1>Will you buy me chocolates? 🍫😍</h1>
+    <p>Chocolate is my love language 😋</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(5)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p5">
+  <div class="card">
+    <span class="badge">Question 4</span>
+    <h1>Will you take me shopping? 🛍️😇</h1>
+    <p>Only “yes baby” is allowed 💞</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(6)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p6">
+  <div class="card">
+    <span class="badge">Question 5</span>
+    <h1>Will you take me for pani puri? 🥺🥣</h1>
+    <p>Extra spicy, extra love 💋</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(7)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p7">
+  <div class="card">
+    <span class="badge">Question 6</span>
+    <h1>Will you give me surprise gifts? 🎁🤭</h1>
+    <p>Small surprises also count 💖</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(8)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p8">
+  <div class="card">
+    <span class="badge">Question 7</span>
+    <h1>Will you take my cute photos? 📸🥰</h1>
+    <p>Until I say “perfect” 😌</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(9)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p9">
+  <div class="card">
+    <span class="badge">Question 8</span>
+    <h1>Will you plan a romantic date? 🌹💃</h1>
+    <p>Food, photos, and hand-holding 💕</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(10)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p10">
+  <div class="card">
+    <span class="badge">Question 9</span>
+    <h1>Will you give me extra hugs? 🤗💗</h1>
+    <p>No limit on wife hugs 🥰</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(11)">YES ❤️</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p11">
+  <div class="card">
+    <span class="badge">Question 10</span>
+    <h1>Will you say YES to all my wishes? 😏💘</h1>
+    <p>I already know your answer 🤣❤️</p>
+    <div class="buttons">
+      <button class="yes" onclick="next(12)">YES ❤️🔥</button>
+      <button class="no">NO 😈</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="p12">
+  <div class="card">
+    <span class="badge">12 May 2026</span>
+    <div class="final-show">
+      <div class="big-kiss" aria-hidden="true">
+        <span class="face face-left">😘</span>
+        <span class="blast">💥💖</span>
+        <span class="face face-right">😘</span>
+      </div>
+      <div class="wish-before">I know you’ll accept all my wishes 😌💞</div>
+    </div>
+    <h1 class="advance-wish">Happy Advance Anniversary My Love ❤️🥰✨</h1>
+    <p class="advance-note">Can’t wait for 12 May 2026. You are my favorite yes, my cutest home, my daily smile, and my forever best decision 💍💕</p>
+  </div>
+</div>
+
+<script>
+let pointer = { x: window.innerWidth/2, y: window.innerHeight/2 };
+
+function next(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+
+function getBounds(btn){
+  return {
+    minX: 20,
+    minY: 20,
+    maxX: window.innerWidth - btn.offsetWidth - 20,
+    maxY: window.innerHeight - btn.offsetHeight - 20
+  };
+}
+
+function move(btn){
+  const rect = btn.getBoundingClientRect();
+
+  let dx = rect.left + rect.width/2 - pointer.x;
+  let dy = rect.top + rect.height/2 - pointer.y;
+
+  let dist = Math.hypot(dx, dy);
+
+  if(dist === 0){
+    dx = Math.random();
+    dy = Math.random();
+  } else {
+    dx /= dist;
+    dy /= dist;
+  }
+
+  const speed = 160;
+
+  let x = rect.left + dx * speed;
+  let y = rect.top + dy * speed;
+
+  const bounds = getBounds(btn);
+
+  x = Math.max(bounds.minX, Math.min(x, bounds.maxX));
+  y = Math.max(bounds.minY, Math.min(y, bounds.maxY));
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+document.addEventListener("mousemove", e=>{
+  pointer.x = e.clientX;
+  pointer.y = e.clientY;
+});
+
+document.querySelectorAll(".no").forEach(btn=>{
+  btn.addEventListener("mouseover", ()=>move(btn));
+  btn.addEventListener("click", e=>{
+    e.preventDefault();
+    move(btn);
+  });
+});
+
+setInterval(()=>{
+  const btn = document.querySelector(".screen.active .no");
+  if(!btn) return;
+
+  const rect = btn.getBoundingClientRect();
+  const dist = Math.hypot(
+    pointer.x - (rect.left + rect.width/2),
+    pointer.y - (rect.top + rect.height/2)
+  );
+
+  if(dist < 180){
+    move(btn);
+  }
+}, 100);
+
+window.addEventListener("resize", ()=>{
+  document.querySelectorAll(".no").forEach(move);
+});
+</script>
+
+</body>
+</html>
